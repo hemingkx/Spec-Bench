@@ -173,7 +173,8 @@ def eval_posterior(
         if adjustflag and accept_length != candidates.shape[1]:
             sample_p = gtp
         else:
-            gt_logits = logits[best_candidate, accept_length - 1]
+            gt_logits = logits[best_candidate, accept_length - 1][None]
+            gt_logits = config.logits_processor(None, gt_logits)[0]
             sample_p = torch.softmax(gt_logits, dim=0)
         sample_p = sample_p.view(1, -1)
         accept_length = torch.tensor(accept_length, dtype=torch.long, device=candidates.device)
